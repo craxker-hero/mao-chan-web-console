@@ -1,0 +1,25 @@
+{
+  "name": "mao-chan-bot-console",
+  "version": "1.0.0",
+  "description": "Web Console for Mao-Chan WhatsApp Bot - Deployed on Vercel",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server .",
+    "build": "echo 'Build complete'"
+  },
+  "keywords": [
+    "bot",
+    "console",
+    "terminal",
+    "whatsapp",
+    "vercel"
+  ],
+  "author": "craxker-hero",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}

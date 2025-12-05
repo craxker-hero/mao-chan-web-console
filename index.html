@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termux Web - Bot Console 24/7</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <i class="fas fa-terminal"></i>
+                <span class="title">Mao-Chan Bot Console</span>
+                <span class="status">
+                    <i class="fas fa-circle online"></i>
+                    <span id="botStatus">Conectando...</span>
+                </span>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" title="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="clearBtn" title="Limpiar consola">
+                    <i class="fas fa-broom"></i>
+                </button>
+                <button id="restartBtn" title="Reiniciar">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-robot"></i> Control Bot</h3>
+                    <button class="btn-control" id="startBtn">
+                        <i class="fas fa-play"></i> Iniciar
+                    </button>
+                    <button class="btn-control" id="stopBtn">
+                        <i class="fas fa-stop"></i> Detener
+                    </button>
+                    <button class="btn-control" id="restartBtn2">
+                        <i class="fas fa-sync"></i> Reiniciar
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-bolt"></i> Comandos Rápidos</h3>
+                    <button class="cmd-quick" data-cmd="node .">
+                        <i class="fab fa-node-js"></i> node .
+                    </button>
+                    <button class="cmd-quick" data-cmd="npm start">
+                        <i class="fas fa-play"></i> npm start
+                    </button>
+                    <button class="cmd-quick" data-cmd="git pull">
+                        <i class="fab fa-git-alt"></i> git pull
+                    </button>
+                    <button class="cmd-quick" data-cmd="pm2 status">
+                        <i class="fas fa-chart-bar"></i> pm2 status
+                    </button>
+                    <button class="cmd-quick" data-cmd="help">
+                        <i class="fas fa-question-circle"></i> help
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-line"></i> Estadísticas</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Uptime:</span>
+                            <span class="stat-value" id="uptimeStat">00:00:00</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">RAM:</span>
+                            <span class="stat-value" id="ramStat">0 MB</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">CPU:</span>
+                            <span class="stat-value" id="cpuStat">0%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Online:</span>
+                            <span class="stat-value" id="onlineStat">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-info-circle"></i> Info</h3>
+                    <div class="info">
+                        <p><i class="fas fa-user"></i> craxker-hero</p>
+                        <p><i class="fas fa-project-diagram"></i> Mao-Chan Bot</p>
+                        <p><i class="fas fa-server"></i> Vercel 24/7</p>
+                        <p><i class="fas fa-code"></i> Node.js v18</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="console">
+                    <div class="console-header">
+                        <div class="console-tabs">
+                            <button class="tab active" data-tab="main">Terminal</button>
+                            <button class="tab" data-tab="logs">Logs</button>
+                            <button class="tab" data-tab="errors">Errores</button>
+                        </div>
+                        <div class="console-actions">
+                            <button id="copyBtn" title="Copiar">
+                                <i class="far fa-copy"></i>
+                            </button>
+                            <button id="saveBtn" title="Guardar">
+                                <i class="fas fa-save"></i>
+                            </button>
+                            <button id="fullscreenBtn" title="Pantalla completa">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="console-output" id="consoleOutput">
+                        <div class="welcome">
+                            <pre>
+╔═══════════════════════════════════════════╗
+║    🚀 Mao-Chan Bot Console - Vercel      ║
+╠═══════════════════════════════════════════╣
+║ Usuario: craxker-hero                     ║
+║ Bot: Mao-Chan WhatsApp Bot                ║
+║ Host: Vercel 24/7                         ║
+║ Status: <span id="welcomeStatus">● Iniciando</span>                ║
+║ Hora: <span id="welcomeTime">--:--:--</span>                    ║
+╚═══════════════════════════════════════════╝
+
+Type 'help' for available commands
+                            </pre>
+                        </div>
+                        <div id="outputContent"></div>
+                    </div>
+
+                    <div class="console-input">
+                        <div class="prompt">
+                            <span class="user">craxker</span>
+                            <span class="at">@</span>
+                            <span class="host">bot</span>
+                            <span class="colon">:</span>
+                            <span class="path">~/mao-chan</span>
+                            <span class="dollar">$</span>
+                        </div>
+                        <input type="text" id="commandInput" autocomplete="off" placeholder="Escribe un comando..." autofocus>
+                        <button id="executeBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-left">
+                <span><i class="fas fa-code-branch"></i> main</span>
+                <span><i class="fas fa-clock"></i> <span id="currentTime">--:--:--</span></span>
+                <span><i class="fas fa-wifi"></i> <span id="connectionStatus">Online</span></span>
+            </div>
+            <div class="footer-right">
+                <span>Mao-Chan Bot Console v1.0</span>
+                <span>Deployed on Vercel</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
